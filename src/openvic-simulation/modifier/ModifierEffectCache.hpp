@@ -34,8 +34,16 @@ namespace OpenVic {
 
 	private:
 		/* Tech/inventions only */
+		ModifierEffect const* PROPERTY(army_tech_research_bonus, nullptr);
 		ModifierEffect const* PROPERTY(cb_creation_speed, nullptr);
 		ModifierEffect const* PROPERTY(combat_width_additive, nullptr);
+		ModifierEffect const* PROPERTY(commerce_tech_research_bonus, nullptr);
+		ModifierEffect const* PROPERTY(culture_tech_research_bonus, nullptr);
+		ModifierEffect const* PROPERTY(industry_tech_research_bonus, nullptr);
+		ModifierEffect const* PROPERTY(max_fort, nullptr);
+		ModifierEffect const* PROPERTY(max_naval_base, nullptr);
+		ModifierEffect const* PROPERTY(max_railroad, nullptr);
+		ModifierEffect const* PROPERTY(navy_tech_research_bonus, nullptr);
 		ModifierEffect const* PROPERTY(plurality, nullptr);
 		ModifierEffect const* PROPERTY(pop_growth, nullptr);
 		ModifierEffect const* PROPERTY(prestige_gain_multiplier, nullptr);
@@ -160,6 +168,9 @@ namespace OpenVic {
 		/* Province Modifier Effects */
 		ModifierEffect const* PROPERTY(assimilation_rate, nullptr);
 		ModifierEffect const* PROPERTY(boost_strongest_party, nullptr);
+		/* Terrain's `min_build_railroad`: the lowest railroad level this province may build. Registered
+		 * as a base province modifier so terrain blocks fall back to it. */
+		ModifierEffect const* PROPERTY(build_railroad, nullptr);
 		ModifierEffect const* PROPERTY(farm_rgo_throughput_and_output, nullptr);
 		ModifierEffect const* PROPERTY(farm_rgo_output_global, nullptr);
 		ModifierEffect const* PROPERTY(farm_rgo_output_local, nullptr);
