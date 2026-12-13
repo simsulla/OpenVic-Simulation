@@ -484,6 +484,31 @@ void CountryInstance::set_influence_with(CountryInstance& country, CountryRelati
 	country_relations_manager.set_influence_with(this, &country, influence);
 }
 
+bool CountryInstance::add_to_sphere(CountryInstance& country) {
+	if (&country == this) {
+		spdlog::error_s("Country {} cannot join its own sphere.", *this);
+		return false;
+	}
+	if (country.sphere_owner.get_untracked() != nullptr) {
+		spdlog::warn_s(
+			"Country {} cannot join {}'s sphere - it already belongs to {}'s sphere.",
+			country, *this, *country.sphere_owner.get_untracked()
+		);
+		return false;
+	}
+	set_opinion_of(country, CountryRelationManager::OpinionType::Sphere);
+	return true;
+}
+
+bool CountryInstance::remove_from_sphere(CountryInstance& country) {
+	if (country.sphere_owner.get_untracked() != this) {
+		spdlog::warn_s("Country {} cannot leave {}'s sphere - it does not belong to it.", country, *this);
+		return false;
+	}
+	set_opinion_of(country, CountryRelationManager::OpinionType::Neutral);
+	return true;
+}
+
 CountryRelationManager::influence_priority_value_type CountryInstance::get_influence_priority_with(CountryInstance const& country) const {
 	return country_relations_manager.get_influence_priority_with(this, &country);
 }

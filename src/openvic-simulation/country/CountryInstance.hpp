@@ -495,6 +495,14 @@ namespace OpenVic {
 		CountryRelationManager::influence_value_type get_influence_with(CountryInstance const& country) const;
 		void set_influence_with(CountryInstance& country, CountryRelationManager::influence_value_type influence);
 
+		bool has_sphere_owner() const {
+			return sphere_owner.get_untracked() != nullptr;
+		}
+		/* Sphere transitions are simulation-driven: these set the Sphere opinion, the target's
+		 * sphere_owner and require the caller to manage influence separately. */
+		bool add_to_sphere(CountryInstance& country);
+		bool remove_from_sphere(CountryInstance& country);
+
 		CountryRelationManager::influence_priority_value_type get_influence_priority_with(CountryInstance const& country) const;
 		void set_influence_priority_with(CountryInstance& country, CountryRelationManager::influence_priority_value_type influence);
 
