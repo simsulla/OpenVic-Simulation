@@ -1,0 +1,11 @@
+folders = {
+	test_folder = {
+		test_area
+	}
+}
+
+schools = {
+	test_school = {
+		army_tech_research_bonus = 0
+	}
+}
