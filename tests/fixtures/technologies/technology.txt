@@ -2,6 +2,9 @@ folders = {
 	test_folder = {
 		test_area
 	}
+	army_tech = {
+		army_area
+	}
 }
 
 schools = {

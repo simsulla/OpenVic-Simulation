@@ -1199,6 +1199,12 @@ fixed_point_t CountryInstance::calculate_research_cost(Technology const& technol
 	));
 }
 
+fixed_point_t CountryInstance::calculate_folder_research_points(
+	fixed_point_t daily_points, fixed_point_t folder_bonus
+) {
+	return daily_points * (fixed_point_t::_1 + folder_bonus);
+}
+
 bool CountryInstance::can_research_tech(Technology const& technology, const Date today) const {
 	Technology const* current_research_copy = current_research.get_untracked();
 	if (
@@ -1547,6 +1553,18 @@ void CountryInstance::_update_technology(const Date today) {
 	daily_research_points *= fixed_point_t::_1 +
 		get_modifier_effect_value(*modifier_effect_cache.get_research_points_modifier()) +
 		get_modifier_effect_value(*modifier_effect_cache.get_increase_research());
+
+	/* The research school bonus applies to the folder the country is currently researching. */
+	if (Technology const* const current_research_copy = current_research.get_untracked();
+		current_research_copy != nullptr) {
+		const ModifierEffect* const folder_bonus =
+			modifier_effect_cache.get_technology_folder_school_bonus(current_research_copy->area.folder);
+		if (folder_bonus != nullptr) {
+			daily_research_points.set(calculate_folder_research_points(
+				daily_research_points.get_untracked(), get_modifier_effect_value(*folder_bonus)
+			));
+		}
+	}
 
 	if (daily_research_points.get_untracked() < 0) {
 		daily_research_points.set(0);

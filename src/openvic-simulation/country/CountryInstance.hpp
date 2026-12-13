@@ -612,6 +612,12 @@ namespace OpenVic {
 		[[nodiscard]] bool is_primary_or_accepted_culture(Culture const& culture) const;
 
 		[[nodiscard]] fixed_point_t calculate_research_cost(Technology const& technology) const;
+
+		/* Scales daily research points by the current technology folder's school bonus
+		 * (`<folder>_tech_research_bonus`, applied as 1 + bonus). */
+		static fixed_point_t calculate_folder_research_points(
+			fixed_point_t daily_points, fixed_point_t folder_bonus
+		);
 		[[nodiscard]] bool can_research_tech(Technology const& technology, const Date today) const;
 		void start_research(Technology const& technology, const Date today);
 

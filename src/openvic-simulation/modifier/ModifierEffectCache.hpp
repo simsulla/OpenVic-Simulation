@@ -338,6 +338,7 @@ namespace OpenVic {
 	public:
 		struct strata_effects_t {
 			friend struct PopManager;
+			friend struct PopStrataValuesFromProvince;
 
 		private:
 			ModifierEffect const* PROPERTY(income_modifier, nullptr);
@@ -359,6 +360,9 @@ namespace OpenVic {
 	ModifierEffect const* get_rebel_org_gain_effects(RebelType const& key) const;
 	strata_effects_t const& get_strata_effects(Strata const& key) const;
 	ModifierEffect const* get_research_bonus_effects(TechnologyFolder const& key) const;
+	/* The technology school bonus for a folder: common/technology.txt schools use the
+	 * <army|navy|commerce|culture|industry>_tech_research_bonus effects. */
+	ModifierEffect const* get_technology_folder_school_bonus(TechnologyFolder const& folder) const;
 
 	private:
 		memory::FixedVector<strata_effects_t, strata_index_t> SPAN_PROPERTY(strata_effects);
