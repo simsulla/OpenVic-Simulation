@@ -1,0 +1,37 @@
+# Test fixture for interface GUI parsing - a window with a nested child, top-level elements and a
+# scene-level position. Mirrors vanilla layout: guiTypes children are scene-level elements, while
+# elements nested inside a windowType belong to that window's registry.
+guiTypes = {
+	positionType = {
+		name = "test_position"
+		position = { x = 10 y = 20 }
+	}
+
+	windowType = {
+		name = "test_window"
+		position = { x = 0 y = 0 }
+		size = { x = 400 y = 200 }
+		moveable = 0
+
+		iconType = {
+			name = "test_child_icon"
+			spriteType = "GFX_test_icon"
+			position = { x = 2 y = 2 }
+		}
+	}
+
+	iconType = {
+		name = "test_icon"
+		spriteType = "GFX_test_icon"
+		position = { x = 4 y = 4 }
+		orientation = "UPPER_LEFT"
+	}
+
+	guiButtonType = {
+		name = "test_button"
+		position = { x = 8 y = 8 }
+		quadTextureSprite = "GFX_test_icon"
+		buttonText = "TEST"
+		buttonFont = "test_font"
+	}
+}

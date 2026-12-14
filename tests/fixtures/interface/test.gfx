@@ -1,0 +1,51 @@
+# Test fixture for interface GFX parsing - one entry for every sprite type the loader supports.
+spriteTypes = {
+	spriteType = {
+		name = "GFX_test_icon"
+		texturefile = "gfx/interface/test_icon.tga"
+	}
+
+	spriteType = {
+		name = "GFX_test_icon_frames"
+		texturefile = "gfx/interface/test_icon.tga"
+		noOfFrames = 2
+	}
+
+	progressbartype = {
+		name = "GFX_test_progress"
+		color = { 0.0 1.0 0.0 }
+		colortwo = { 1.0 0.0 0.0 }
+		size = { x = 64 y = 8 }
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+
+	tileSpriteType = {
+		name = "GFX_test_tile"
+		texturefile = "gfx/interface/test_tile.tga"
+		size = { x = 32 y = 32 }
+	}
+
+	corneredTileSpriteType = {
+		name = "GFX_test_cornered_tile"
+		texturefile = "gfx/interface/test_tile.tga"
+		size = { x = 32 y = 32 }
+		borderSize = { x = 4 y = 4 }
+	}
+
+	maskedShieldType = {
+		name = "GFX_test_shield"
+		textureFile1 = "gfx/interface/test_shield_overlay.tga"
+		textureFile2 = "gfx/interface/test_shield_mask.tga"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+}
+
+bitmapfonts = {
+	bitmapfont = {
+		name = "test_font"
+		fontname = "garamond_16"
+		color = 0xffffffff
+		charset = "cp1252"
+		height = 16
+	}
+}
